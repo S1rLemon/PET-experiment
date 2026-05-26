@@ -19,7 +19,7 @@ The data was collected on **29 August – 3 September 2024**, covering:
 
 | File | Description |
 |------|-------------|
-| `main.py` | Entry point — prompts the user to select a filter and runs the reconstruction |
+| `main.py` | Entry point - prompts the user to select a filter and runs the reconstruction |
 | `PET.py` | Core library containing the `pet_rebuild` function and a local implementation of the inverse Radon transform |
 | `PET_Data.txt` | Raw coincidence count data collected during the experiment |
 
