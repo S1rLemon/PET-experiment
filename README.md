@@ -1,6 +1,10 @@
 # Positron Emission Tomography (PET) Reconstruction
 
-A Python implementation of filtered back projection (FBP) for reconstructing PET scan images from sinogram data, collected as part of a university physics experiment.
+This project reconstructs 2D Positron Emission Tomography (PET) images from experimental coincidence count data using **filtered back projection**.
+
+The pipeline processes raw scan measurements into a sinogram, applies frequency-domain reconstruction filters, and compares the resulting reconstructed images across different noise–resolution trade-offs.
+
+The data for this was collected as part of my university physics experiment.
 
 ## Background
 
@@ -23,15 +27,24 @@ The data was collected on **29 August – 3 September 2024**, covering:
 | `PET.py` | Core library containing the `pet_rebuild` function and a local implementation of the inverse Radon transform |
 | `PET_Data.txt` | Raw coincidence count data collected during the experiment |
 
-## Requirements
+`PET_Data.txt` is a comma/tab-separated file with the following columns:
 
-- Python 3.x
-- NumPy
-- SciPy
-- Matplotlib
-- Pandas
+```
+# Time,    Rotation (deg),    Linear (mm),    Coincidences
+29/08/2024 2:41:34 PM,    0.00,    0.00,    2798
+...
+```
 
-Install dependencies with:
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sahilneela/pet-image-reconstruction.git
+cd pet-image-reconstruction
+```
+
+Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -93,13 +106,3 @@ The reconstruction uses filtered back projection (FBP) in the frequency domain. 
 | Hamming | Hann |
 |:-------:|:----:|
 | ![Hamming](output/Reconstruction_hamming.png) | ![Hann](output/Reconstruction_Hann.png) |
-
-## Data Format
-
-`PET_Data.txt` is a comma/tab-separated file with the following columns:
-
-```
-# Time,    Rotation (deg),    Linear (mm),    Coincidences
-29/08/2024 2:41:34 PM,    0.00,    0.00,    2798
-...
-```
